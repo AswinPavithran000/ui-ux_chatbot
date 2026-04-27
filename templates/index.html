@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ UI/UX Design Assistant</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Particle Background Container -->
+    <div id="particles-js"></div>
+
+    <div class="app-container">
+        <header class="chat-header">
+            <div class="logo-container">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <div class="header-titles">
+                    <h1>UI/UX Design Assistant</h1>
+                    <p>Your Premium AI Design Consultant</p>
+                </div>
+            </div>
+        </header>
+
+        <main class="chat-window" id="chat-window">
+            <div class="message system-message">
+                <div class="message-content">
+                    <p>Hello! I am your premium UI/UX design consultant. How can I help you elevate your designs today?</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="chat-input-container">
+            <form id="chat-form">
+                <input type="text" id="user-input" placeholder="Ask a UI/UX question..." autocomplete="off">
+                <button type="submit" id="send-btn">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </footer>
+    </div>
+
+    <!-- particles.js lib -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
