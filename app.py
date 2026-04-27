@@ -8,9 +8,6 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-API_KEY = os.environ.get("API_KEY")
-URL = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent?alt=sse&key={API_KEY}"
-
 @app.route('/')
 def home():
     return render_template('index.html')
@@ -37,6 +34,11 @@ def chat():
     if not history:
         history = [{"role": "user", "parts": [{"text": user_message}]}]
 
+    # Always read the freshest key from .env on every request
+    load_dotenv(override=True)
+    api_key = os.environ.get("API_KEY")
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:streamGenerateContent?alt=sse&key={api_key}"
+
     system_prompt = "You are an elite, premium UI/UX design consultant. Provide insightful, modern, and practical advice on user interface and user experience design. If the user asks about frontend development (HTML, CSS, JS, etc.), consider it part of UI/UX. If they ask about completely unrelated topics, politely refuse."
     
     payload = {
@@ -57,7 +59,7 @@ def chat():
         
         for attempt in range(max_retries):
             try:
-                res = requests.post(URL, json=payload, headers={'Content-Type': 'application/json'}, stream=True)
+                res = requests.post(url, json=payload, headers={'Content-Type': 'application/json'}, stream=True)
                 if res.status_code == 200:
                     for line in res.iter_lines():
                         if line:
